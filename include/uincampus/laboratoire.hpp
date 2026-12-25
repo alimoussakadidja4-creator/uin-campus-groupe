@@ -28,8 +28,12 @@ public:
     [[nodiscard]] std::string getLocalisation() const;
     [[nodiscard]] std::size_t getNombrePostes() const;
     [[nodiscard]] const Poste* trouverPoste(const IdPoste& id) const;
+    void changerEtatPoste(
+    const IdPoste& id,
+    EtatPoste nouvelEtat
+);
     [[nodiscard]] bool contientPoste(const IdPoste& id) const;
-[[nodiscard]] bool possedeLogicielsRequis(
+    [[nodiscard]] bool possedeLogicielsRequis(
     const std::vector<std::string>& logicielsRequis
 ) const;
 

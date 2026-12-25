@@ -86,6 +86,25 @@ void ParcInformatique::ajouterLaboratoire(
     laboratoires_.push_back(laboratoire);
 }
 
+void ParcInformatique::changerEtatPoste(
+    const std::string& idPoste,
+    EtatPoste nouvelEtat
+) {
+    for (auto& laboratoire : laboratoires_) {
+        if (laboratoire.contientPoste(idPoste)) {
+            laboratoire.changerEtatPoste(
+                idPoste,
+                nouvelEtat
+            );
+            return;
+        }
+    }
+
+    throw std::invalid_argument(
+        "Aucun poste ne correspond a cet identifiant."
+    );
+}
+
 bool ParcInformatique::posteDisponible(
     const std::string& idPoste,
     const creneau& creneau

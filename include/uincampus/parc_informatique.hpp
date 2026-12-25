@@ -22,6 +22,11 @@ std::size_t quotaHebdomadaire_ =
 public:
     void ajouterLaboratoire(const Laboratoire& laboratoire);
 
+    void changerEtatPoste(
+    const std::string& idPoste,
+    EtatPoste nouvelEtat
+    );
+
     void reserverPoste(
         const ReservationPoste& reservation
     );

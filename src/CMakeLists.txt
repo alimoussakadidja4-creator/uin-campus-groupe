@@ -19,6 +19,8 @@ add_library(uincampus_core
     evaluation.cpp
     poste.cpp
     laboratoire.cpp
+    incident.cpp
+    gestion_incidents.cpp
     creneau.cpp
     reservation.cpp
     reservation_laboratoire.cpp

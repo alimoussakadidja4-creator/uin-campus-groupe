@@ -69,6 +69,22 @@ Laboratoire::trouverPoste(const IdPoste& id) const {
     return nullptr;
 }
 
+void Laboratoire::changerEtatPoste(
+    const IdPoste& id,
+    EtatPoste nouvelEtat
+) {
+    for (auto& poste : postes_) {
+        if (poste.getId() == id) {
+            poste.changerEtat(nouvelEtat);
+            return;
+        }
+    }
+
+    throw std::invalid_argument(
+        "Poste introuvable dans ce laboratoire."
+    );
+}
+
 bool Laboratoire::contientPoste(const IdPoste& id) const {
     return trouverPoste(id) != nullptr;
 }
