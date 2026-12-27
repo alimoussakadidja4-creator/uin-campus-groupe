@@ -7,7 +7,7 @@
 
 int main() {
     try {
-        // Préparation du laboratoire, du poste et du parc.
+        // Preparation du laboratoire, du poste et du parc.
         uin::Poste poste("PC-001", "HP", "ProDesk");
 
         uin::Laboratoire laboratoire(
@@ -39,7 +39,7 @@ int main() {
             "10:00"
         );
 
-        // Déclaration du premier incident.
+        // Declaration du premier incident.
         gestion.declarer(
             uin::Incident(
                 "INC-001",
@@ -93,10 +93,10 @@ int main() {
 
         std::cout << "OK : poste indisponible apres declaration.\n";
 
-        // Début du traitement.
+        // Debut du traitement.
         gestion.commencerTraitement("INC-001");
 
-        // Test 4 : un incident sans intervention ne peut pas être résolu.
+        // Test 4 : un incident sans intervention ne peut pas etre resolu.
         try {
             gestion.resoudre("INC-001");
 
@@ -125,7 +125,7 @@ int main() {
             }
         );
 
-        // Résolution de l'incident.
+        // Resolution de l'incident.
         gestion.resoudre("INC-001");
 
         if (!parc.posteDisponible("PC-001", creneauTest)) {
