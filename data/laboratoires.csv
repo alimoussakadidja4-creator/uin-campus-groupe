@@ -1,0 +1,3 @@
+id_laboratoire,nom,localisation,id_poste,marque,modele,etat,logiciels
+"POSTE-001","Dell","Bloc C","POSTE-001","Dell","Latitude","Disponible",""
+"POSTE-001","Dell","Bloc C","POSTE-002","HP","Elite","Disponible",""

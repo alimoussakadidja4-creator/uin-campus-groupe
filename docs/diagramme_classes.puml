@@ -1,0 +1,232 @@
+@startuml
+
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "Module — Laboratoires et parc informatique" {
+
+    enum EtatPoste {
+        Disponible
+        Occupe
+        EnPanne
+        EnMaintenance
+    }
+
+    class Poste {
+        - id_ : IdPoste
+        - marque_ : string
+        - modele_ : string
+        - etat_ : EtatPoste
+        - logiciels_ : vector<string>
+        + Poste(id, marque, modele)
+        + getId() : IdPoste
+        + getMarque() : string
+        + getModele() : string
+        + getEtat() : EtatPoste
+        + changerEtat(nouvelEtat)
+        + installerLogiciel(logiciel)
+        + possedeLogiciel(logiciel) : bool
+        + getLogiciels() : const vector<string>&
+    }
+
+    class Laboratoire {
+        - id_ : string
+        - nom_ : string
+        - localisation_ : string
+        - postes_ : vector<Poste>
+        + Laboratoire(id, nom, localisation)
+        + ajouterPoste(poste)
+        + getId() : string
+        + getNom() : string
+        + getLocalisation() : string
+        + getNombrePostes() : size_t
+        + trouverPoste(id) : Poste*
+        + changerEtatPoste(id, nouvelEtat)
+        + contientPoste(id) : bool
+        + possedeLogicielsRequis(liste) : bool
+        + getPostes() : const vector<Poste>&
+    }
+
+    class creneau {
+        - date_ : string
+        - heureDebut_ : string
+        - heureFin_ : string
+    }
+
+    abstract class Reservation {
+        # id_ : string
+        # creneau_ : creneau
+        # active_ : bool
+        + Reservation(id, creneau)
+        + ~Reservation()
+        + getId() : string
+        + getCreneau() : creneau
+        + estActive() : bool
+        + annuler()
+        + restaurerAnnulee()
+        + getType() : string
+    }
+
+    class ReservationPoste {
+        - idPoste_ : string
+        - idEtudiant_ : string
+        + ReservationPoste(...)
+        + getIdPoste() : string
+        + getIdEtudiant() : string
+        + getType() : string
+    }
+
+    class ReservationLaboratoire {
+        - idLaboratoire_ : string
+        - codeUE_ : string
+        - idEnseignant_ : string
+        + ReservationLaboratoire(...)
+        + getIdLaboratoire() : string
+        + getCodeUE() : string
+        + getIdEnseignant() : string
+        + getType() : string
+    }
+
+    class ParcInformatique {
+        - laboratoires_ : vector<Laboratoire>
+        - reservations_ : vector<shared_ptr<Reservation>>
+        - quotaHebdomadaire_ : size_t
+        - promotion_ : const Promotion*
+        - ue_ : const UE*
+        - enseignantResponsable_ : const Enseignant*
+        + configurerContexteAcademique(...)
+        + ajouterLaboratoire(...)
+        + changerEtatPoste(idPoste, nouvelEtat)
+        + reserverPoste(reservation)
+        + reserverLaboratoire(reservation)
+        + posteDisponible(idPoste, creneau) : bool
+        + laboratoireDisponible(idLaboratoire, creneau) : bool
+        + getNombreReservations() : size_t
+        + definirQuotaHebdomadaire(quota)
+        + getQuotaHebdomadaire() : size_t
+        + compterReservationsEtudiant(idEtudiant, date) : size_t
+        + getLaboratoires() : const vector<Laboratoire>&
+        + getReservations() : const vector<shared_ptr<Reservation>>&
+        + ajouterReservationRestauree(reservation)
+    }
+
+    enum EtatIncident {
+        Signale
+        EnCours
+        Resolu
+    }
+
+    class Intervention <<struct>> {
+        + responsable : string
+        + description : string
+        + date : string
+    }
+
+    class Incident {
+        - id_ : string
+        - idPoste_ : string
+        - description_ : string
+        - dateSignalement_ : string
+        - etat_ : EtatIncident
+        - historique_ : vector<Intervention>
+        + Incident(...)
+        + getId() : const string&
+        + getIdPoste() : const string&
+        + getDescription() : const string&
+        + getDateSignalement() : const string&
+        + getEtat() : EtatIncident
+        + getHistorique() : const vector<Intervention>&
+        + commencer()
+        + ajouterIntervention(intervention)
+        + resoudre()
+    }
+
+    class GestionIncidents {
+        - parc_ : ParcInformatique&
+        - incidents_ : vector<Incident>
+        + GestionIncidents(parc)
+        + declarer(incident)
+        + restaurerIncident(incident)
+        + commencerTraitement(id)
+        + enregistrerIntervention(id, intervention)
+        + resoudre(id)
+        + trouver(id) : Incident*
+        + trouver(id) : const Incident*
+        + getIncidents() : const vector<Incident>&
+        + getNombreIncidents() : size_t
+    }
+
+    class DepotCsv <<service>> {
+        {static} sauvegarderLaboratoires(...)
+        {static} chargerLaboratoires(...) : vector<Laboratoire>
+        {static} sauvegarderReservations(...)
+        {static} chargerReservations(...) : vector<shared_ptr<Reservation>>
+        {static} sauvegarderIncidents(...)
+        {static} chargerIncidents(...) : vector<Incident>
+    }
+}
+
+package "Socle UIN-Campus" {
+
+    abstract class Personne
+    class Etudiant
+    class "ResultatUE" as ResultatUE <<struct>> {
+        + ue : UE
+        + note : Note
+    }
+    class Promotion
+    class UE
+    class Enseignant
+
+    Etudiant --|> Personne
+    Enseignant --|> Personne
+
+    Promotion "1" *-- "0..200" Etudiant : contient
+
+}
+
+Laboratoire "1" *-- "0..*" Poste : composition
+Poste --> EtatPoste
+
+Reservation <|-- ReservationPoste
+Reservation <|-- ReservationLaboratoire
+Reservation *-- "1" creneau
+
+ParcInformatique "1" *-- "0..*" Laboratoire
+ParcInformatique "1" o-- "0..*" Reservation
+
+GestionIncidents --> ParcInformatique : référence
+GestionIncidents "1" *-- "0..*" Incident
+
+Incident *-- "0..*" Intervention
+Incident --> EtatIncident
+Incident ..> Poste : identifiant du poste
+
+DepotCsv ..> Laboratoire : persistance
+DepotCsv ..> Reservation : persistance
+DepotCsv ..> Incident : persistance
+
+ReservationPoste ..> Etudiant : identifiant étudiant
+ReservationLaboratoire ..> UE : code UE
+ReservationLaboratoire ..> Enseignant : identifiant enseignant
+
+ParcInformatique ..> Promotion : pointeur non propriétaire
+ParcInformatique ..> UE : pointeur non propriétaire
+ParcInformatique ..> Enseignant : pointeur non propriétaire
+
+
+Etudiant "1" *-- "0..*" ResultatUE : resultats
+ResultatUE --> UE : associe
+
+note bottom of ReservationPoste
+Les références vers le socle sont stockées
+sous forme de chaînes de caractères.
+end note
+
+note bottom of ParcInformatique
+Les pointeurs vers Promotion, UE et Enseignant
+sont non propriétaires.
+end note
+
+@enduml

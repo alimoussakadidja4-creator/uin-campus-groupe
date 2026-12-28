@@ -103,6 +103,18 @@ bool Laboratoire::possedeLogicielsRequis(
     return true;
 }
 
+Poste* Laboratoire::trouverPoste(const IdPoste& id) {
+    for (auto& poste : postes_) {
+        if (poste.getId() == id) {
+            return &poste;
+        }
+    }
+    return nullptr;
+}
+
+const std::vector<Poste>& Laboratoire::getPostes() const {
+    return postes_;
+}
 }
 
 

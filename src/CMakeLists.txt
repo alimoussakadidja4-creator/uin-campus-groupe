@@ -27,6 +27,7 @@ add_library(uincampus_core
     poste.cpp
     laboratoire.cpp
     creneau.cpp
+    depot_csv.cpp
 )
 
 add_library(uin::core ALIAS uincampus_core)

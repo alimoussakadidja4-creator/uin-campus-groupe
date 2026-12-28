@@ -11,33 +11,37 @@ namespace uin {
 
 class GestionIncidents {
 private:
-    ParcInformatique& parc_;
-    std::vector<Incident> incidents_;
+ParcInformatique& parc_;
+std::vector<Incident> incidents_;
 
 public:
-    explicit GestionIncidents(ParcInformatique& parc);
+explicit GestionIncidents(ParcInformatique& parc);
 
-    void declarer(Incident incident);
+void declarer(Incident incident);
 
-    void commencerTraitement(const std::string& id);
+// Restauration sans modifier l'état du poste.
+void restaurerIncident(Incident incident);
 
-    void enregistrerIntervention(
-        const std::string& id,
-        Intervention intervention
-    );
+void commencerTraitement(const std::string& id);
 
-    void resoudre(const std::string& id);
+void enregistrerIntervention(
+    const std::string& id,
+    Intervention intervention
+);
 
-    [[nodiscard]] Incident* trouver(const std::string& id);
+void resoudre(const std::string& id);
 
-    [[nodiscard]] const Incident* trouver(
-        const std::string& id
-    ) const;
+[[nodiscard]] Incident* trouver(const std::string& id);
 
-    [[nodiscard]] const std::vector<Incident>&
-    getIncidents() const;
+[[nodiscard]] const Incident* trouver(
+    const std::string& id
+) const;
 
-    [[nodiscard]] std::size_t getNombreIncidents() const;
+[[nodiscard]] const std::vector<Incident>&
+getIncidents() const;
+
+[[nodiscard]] std::size_t getNombreIncidents() const;
+
 };
 
 }
