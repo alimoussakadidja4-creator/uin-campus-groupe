@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - UIN-Campus - Rapport de couverture - include/uincampus/enseignant.hpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory include/uincampus">include/uincampus</a> - enseignant.hpp<span style="font-size: 80%;"> (source / <a href="enseignant.hpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">UIN-Campus - Rapport de couverture</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-28 03:39:56</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : #pragma once</span>
+<span id="L2"><span class="lineNum">       2</span>              : </span>
+<span id="L3"><span class="lineNum">       3</span>              : #include &quot;uincampus/personne.hpp&quot;</span>
+<span id="L4"><span class="lineNum">       4</span>              : </span>
+<span id="L5"><span class="lineNum">       5</span>              : #include &lt;format&gt;</span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;string&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : #include &lt;string_view&gt;</span>
+<span id="L8"><span class="lineNum">       8</span>              : #include &lt;vector&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>              : </span>
+<span id="L10"><span class="lineNum">      10</span>              : namespace uin {</span>
+<span id="L11"><span class="lineNum">      11</span>              : </span>
+<span id="L12"><span class="lineNum">      12</span>              : /// Grades des enseignants-chercheurs (nomenclature CAMES).</span>
+<span id="L13"><span class="lineNum">      13</span>              : enum class Grade { Assistant, MaitreAssistant, MaitreDeConferences, Professeur };</span>
+<span id="L14"><span class="lineNum">      14</span>              : </span>
+<span id="L15"><span class="lineNum">      15</span>              : [[nodiscard]] std::string_view libelle(Grade grade);</span>
+<span id="L16"><span class="lineNum">      16</span>              : </span>
+<span id="L17"><span class="lineNum">      17</span>              : /// Titre d'usage dans UIN-Campus : « Pr », « Dr » ou aucun.</span>
+<span id="L18"><span class="lineNum">      18</span>              : [[nodiscard]] std::string_view titre(Grade grade);</span>
+<span id="L19"><span class="lineNum">      19</span>              : </span>
+<span id="L20"><span class="lineNum">      20</span>              : /// Enseignant de l'université.</span>
+<span id="L21"><span class="lineNum">      21</span>              : /// Invariants : ceux de Personne ; spécialité non vide ; UE assurées sans doublon.</span>
+<span id="L22"><span class="lineNum">      22</span>              : class Enseignant : public Personne {</span>
+<span id="L23"><span class="lineNum">      23</span>              :   public:</span>
+<span id="L24"><span class="lineNum">      24</span>              :     /// @throws std::invalid_argument si l'état civil ou la spécialité est invalide</span>
+<span id="L25"><span class="lineNum">      25</span>              :     Enseignant(EtatCivil etatCivil, Grade grade, std::string specialite);</span>
+<span id="L26"><span class="lineNum">      26</span>              : </span>
+<span id="L27"><span class="lineNum">      27</span>              :     [[nodiscard]] Grade grade() const { return grade_; }</span>
+<span id="L28"><span class="lineNum">      28</span>              :     [[nodiscard]] const std::string&amp; specialite() const { return specialite_; }</span>
+<span id="L29"><span class="lineNum">      29</span>              : </span>
+<span id="L30"><span class="lineNum">      30</span>              :     /// Nom précédé du titre (« Dr Ibrahim Garba »).</span>
+<span id="L31"><span class="lineNum">      31</span>              :     [[nodiscard]] std::string nomComplet() const override;</span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaUNC">           0 :     [[nodiscard]] std::string_view statut() const override { return &quot;Enseignant&quot;; }</span></span>
+<span id="L33"><span class="lineNum">      33</span>              : </span>
+<span id="L34"><span class="lineNum">      34</span>              :     /// Ajoute une UE aux enseignements assurés (sans effet si elle y est déjà).</span>
+<span id="L35"><span class="lineNum">      35</span>              :     /// @throws std::invalid_argument si le code est vide</span>
+<span id="L36"><span class="lineNum">      36</span>              :     void attribuerUE(std::string codeUE);</span>
+<span id="L37"><span class="lineNum">      37</span>              : </span>
+<span id="L38"><span class="lineNum">      38</span>              :     [[nodiscard]] bool assure(std::string_view codeUE) const;</span>
+<span id="L39"><span class="lineNum">      39</span>              :     [[nodiscard]] const std::vector&lt;std::string&gt;&amp; uesAssurees() const { return uesAssurees_; }</span>
+<span id="L40"><span class="lineNum">      40</span>              : </span>
+<span id="L41"><span class="lineNum">      41</span>              :   private:</span>
+<span id="L42"><span class="lineNum">      42</span>              :     Grade grade_;</span>
+<span id="L43"><span class="lineNum">      43</span>              :     std::string specialite_;</span>
+<span id="L44"><span class="lineNum">      44</span>              :     std::vector&lt;std::string&gt; uesAssurees_;</span>
+<span id="L45"><span class="lineNum">      45</span>              : };</span>
+<span id="L46"><span class="lineNum">      46</span>              : </span>
+<span id="L47"><span class="lineNum">      47</span>              : } // namespace uin</span>
+<span id="L48"><span class="lineNum">      48</span>              : </span>
+<span id="L49"><span class="lineNum">      49</span>              : template &lt;&gt; struct std::formatter&lt;uin::Grade&gt; : std::formatter&lt;std::string_view&gt; {</span>
+<span id="L50"><span class="lineNum">      50</span>              :     auto format(uin::Grade grade, std::format_context&amp; ctx) const</span>
+<span id="L51"><span class="lineNum">      51</span>              :     {</span>
+<span id="L52"><span class="lineNum">      52</span>              :         return std::formatter&lt;std::string_view&gt;::format(uin::libelle(grade), ctx);</span>
+<span id="L53"><span class="lineNum">      53</span>              :     }</span>
+<span id="L54"><span class="lineNum">      54</span>              : };</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.0-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
