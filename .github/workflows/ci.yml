@@ -1,0 +1,30 @@
+name: CI - UIN-Campus
+
+on:
+push:
+branches:
+- main
+- integration
+
+pull_request:
+branches:
+- main
+- integration
+
+jobs:
+build-and-test:
+name: Compilation et tests
+runs-on: ubuntu-latest
+
+steps:
+  - name: Récupérer le dépôt
+    uses: actions/checkout@v4
+
+  - name: Configurer CMake
+    run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON
+
+  - name: Compiler le projet
+    run: cmake --build build --parallel 4
+
+  - name: Exécuter les tests
+    run: ctest --test-dir build --output-on-failure

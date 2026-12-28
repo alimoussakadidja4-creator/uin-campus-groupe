@@ -87,12 +87,10 @@ if (!lab.possedeLogicielsRequis(logicielsManquants)) {
 
     // verification d l'existance d'un poste 
     bool existe = lab.contientPoste("POSTE-005");
-    const uin::Poste* posteIntrouvable = lab.trouverPoste("POSTE-005");
 
-    if (posteIntrouvable == nullptr) {
-        std::cout <<"Recherche : poste introuvable, comportement correct. \n";
-        
-    }
+if (!existe) {
+    std::cout << "Recherche : poste introuvable, comportement correct.\n";
+}
 
     // Test de l'identifiant vide
     try {

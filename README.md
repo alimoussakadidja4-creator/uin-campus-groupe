@@ -1,40 +1,107 @@
 UIN-Campus
 
-Système de gestion académique de l'UIN (projet du cours de POO en C++ moderne).
+Système de gestion académique et de gestion des laboratoires et du parc informatique de l'Université Islamique du Niger.
 
-Versions des outils utilisés
+Projet réalisé dans le cadre du cours de Programmation Orientée Objet en C++ moderne.
 
-- g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
-- Ubuntu clang version 21.1.8 (6ubuntu1)
-- cmake version 4.2.3
-- ninja 1.13.2
-- GNU gdb (Ubuntu 17.1-2ubuntu1) 17.1
-- git version 2.53.0
+- Année universitaire : 2026-2027
+- Langage : C++23
+- Construction : CMake
 
-Construire et exécuter
+Présentation
 
-cmake --preset debug
-cmake --build --preset debug
-./build/debug/app/uin-campus
+Le projet UIN-Campus est organisé autour d'un socle académique et de modules spécialisés.
 
-Options de la ligne de commande
+Le socle permet notamment de gérer les étudiants, les enseignants, les promotions, les unités d'enseignement et les évaluations.
 
-./build/debug/app/uin-campus --version
-./build/debug/app/uin-campus --aide
+Le module Laboratoires et parc informatique permet de gérer :
 
-Organisation du code
+- Les laboratoires et les postes informatiques.
+- Les caractéristiques et les états des postes.
+- Les logiciels installés.
+- Les réservations de postes et de laboratoires.
+- Les incidents et les interventions.
+- La sauvegarde et le chargement des données CSV.
 
-- include/uincampus/ : interface publique (uincampus.hpp regroupe tout)
-- src/ : bibliothèque uincampus_core (alias uin::core)
-  - version : version et informations de construction
-  - regles : barème, seuils des mentions
-  - saisie : saisie robuste au clavier
-  - calculs : moyennes et statistiques
-  - note, ue, etudiant : classes métier
-  - matricule : matricule au format UIN-AAAA-NNN et son générateur
-  - promotion : ensemble d'étudiants
-- app/main.cpp : application principale
+Architecture du projet
 
-Historique
+uin-campus-groupe/
+├── include/uincampus/       # Interfaces publiques du socle
+├── src/                     # Bibliothèque du socle UIN-Campus
+├── modules/
+│   └── parc/
+│       ├── include/uincampus/  # Interfaces du module parc
+│       ├── src/                # Implémentations du module
+│       └── CMakeLists.txt
+├── app/
+│   ├── main.cpp               # Application principale UIN-Campus
+│   ├── parc_main.cpp          # Application de gestion du parc
+│   └── ...                    # Programmes de tests
+├── docs/
+│   ├── conception.md
+│   ├── diagramme_classes.puml
+│   └── diagramme_classes.png
+├── data/                      # Données de l'application
+└── CMakeLists.txt
 
-Un commit par étape du cours : chapitre 3 à chapitre 10.
+Applications disponibles
+
+1. UIN-Campus
+
+Application principale de gestion académique.
+
+2. UIN-Parc
+
+Application dédiée à la gestion des laboratoires et du parc informatique.
+
+Compilation
+
+Depuis la racine du projet :
+
+cmake -S . -B build
+cmake --build build -j4
+
+Exécution
+
+Lancer l'application principale :
+
+./build/app/uin-campus
+
+Lancer l'application de gestion du parc :
+
+./build/app/uin-parc
+
+Tests automatisés
+
+Le projet utilise CTest pour exécuter les tests automatisés.
+
+Afficher les tests enregistrés :
+
+ctest --test-dir build -N
+
+Exécuter les tests :
+
+ctest --test-dir build --output-on-failure
+
+Le projet comporte huit tests automatisés.
+
+Documentation
+
+Le dossier "docs/" contient :
+
+- "conception.md" : dossier de conception du projet.
+- "diagramme_classes.puml" : source du diagramme UML.
+- "diagramme_classes.png" : représentation graphique du diagramme.
+
+Technologies utilisées
+
+- C++23
+- CMake
+- Git et GitHub
+- CSV pour la persistance des données
+
+Équipe du projet
+
+- Ali Moussa Kadidja
+- Chaibou Garba Mounira
+- Abdourahamane Meriem

@@ -35,4 +35,5 @@ endif()
 # Sous-projets
 # ---------------------------------------------------------------
 add_subdirectory(src)
+add_subdirectory(modules/parc)
 add_subdirectory(app)

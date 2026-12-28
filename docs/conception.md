@@ -387,23 +387,6 @@ Même si l'application utilise actuellement des fichiers CSV pour la persistance
 
 Voici un exemple illustratif d'un laboratoire et de ses postes informatiques :
 
-
-```json
-{
-    Commentaires sur la structure :
-
-- "laboratoire" représente un laboratoire informatique.
-- "id" correspond à l'identifiant unique du laboratoire.
-- "nom" et "localisation" décrivent le laboratoire.
-- "postes" est une liste des postes informatiques appartenant au laboratoire.
-- Chaque poste possède un identifiant, une marque, un modèle et un état.
-- "logiciels" contient la liste des logiciels installés sur chaque poste.
-- La valeur de "etat" correspond à l'une des valeurs définies dans l'énumération "EtatPoste".
-
-Cet exemple est illustratif. Il montre comment les données peuvent être organisées sous forme d'objets imbriqués. Il ne représente pas le format réellement utilisé par l'application, qui repose sur des fichiers CSV.
-}
-```
-
 {
   "laboratoire": {
     "id": "LAB-001",
@@ -433,9 +416,18 @@ Cet exemple est illustratif. Il montre comment les données peuvent être organi
   }
 }
 
-La classe DepotCsv centralise les opérations de sauvegarde et de chargement.
+Dans cet exemple :
 
-Cette organisation permet de conserver les données entre plusieurs exécutions de l'application.
+- "laboratoire" représente un laboratoire informatique.
+- "id" correspond à son identifiant.
+- "nom" et "localisation" décrivent le laboratoire.
+- "postes" contient la liste des postes informatiques.
+- Chaque poste possède un identifiant, une marque, un modèle et un état.
+- "logiciels" contient les logiciels installés sur chaque poste.
+
+Cet exemple est uniquement illustratif. Il ne représente pas le format réellement utilisé par l'application, qui repose sur des fichiers CSV.
+
+La classe "DepotCsv" centralise les opérations de sauvegarde et de chargement.
 
 # 8. Stratégie de tests
 
@@ -457,7 +449,7 @@ Fichier de test| Éléments vérifiés
 "test_reservations_csv.cpp"| Sauvegarde et restauration des réservations.
 "test_incidents_csv.cpp"| Sauvegarde et restauration des incidents.
 
-Parmi ces huit fichiers, six tests sont actuellement enregistrés dans CTest. Les tests concernant les postes et les créneaux ne sont pas encore enregistrés dans CTest.
+Les huit tests sont actuellement enregistrés dans CTest et ont été executé avec succès.
 
 # 8.2 Exécution des tests
 
@@ -488,7 +480,7 @@ L'objectif est de détecter les erreurs et de s'assurer que les principales fonc
 
 L'exécution des tests avec la commande "ctest --test-dir build --output-on-failure" s'est terminée avec succès.
 
-Les six tests enregistrés dans CTest ont été exécutés sans erreur. Ce résultat confirme le bon fonctionnement des fonctionnalités couvertes par ces tests.
+Les huit tests enregistrés dans CTest ont été exécutés sans erreur. Ce résultat confirme le bon fonctionnement des fonctionnalités couvertes par ces tests.
 ---
 
 # 9. Planning et répartition des rôles

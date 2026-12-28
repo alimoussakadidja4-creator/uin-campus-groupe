@@ -16,102 +16,44 @@ install(TARGETS uin-campus RUNTIME DESTINATION bin)
 
 # APPLICATION DE GESTION DU PARC INFORMATIQUE
 
-add_executable(uin-campus-parc
+add_executable(uin-parc
     parc_main.cpp
 )
 
-target_link_libraries(uin-campus-parc
+target_link_libraries(uin-parc
     PRIVATE
         uin::core
         uin::parc
         uincampus_options
 )
 
-install(TARGETS uin-campus-parc RUNTIME DESTINATION bin)
+install(TARGETS uin-parc RUNTIME DESTINATION bin)
 
 
 # TESTS AUTOMATISES
 
 if(BUILD_TESTING)
 
-    add_executable(test-parc-informatique
-        test_parc_informatique.cpp
-    )
+    function(ajouter_test nom fichier)
+        add_executable(${nom} ${fichier})
 
-    target_link_libraries(test-parc-informatique
-        PRIVATE
-            uin::core
-            uin::parc
-            uincampus_options
-    )
+        target_link_libraries(${nom}
+            PRIVATE
+                uin::core
+                uin::parc
+                uincampus_options
+        )
 
-    add_test(NAME test-parc-informatique
-        COMMAND test-parc-informatique
-    )
+        add_test(NAME ${nom} COMMAND ${nom})
+    endfunction()
 
-    add_executable(test-laboratoire
-        test_laboratoire.cpp
-    )
+    ajouter_test(test-parc-informatique test_parc_informatique.cpp)
+    ajouter_test(test-laboratoire test_laboratoire.cpp)
+    ajouter_test(test-incidents test_incidents.cpp)
+    ajouter_test(test-depot-csv test_depot_csv.cpp)
+    ajouter_test(test-reservations-csv test_reservations_csv.cpp)
+    ajouter_test(test-incidents-csv test_incidents_csv.cpp)
+    ajouter_test(test-poste test_poste.cpp)
+    ajouter_test(test-creneau test_creneau.cpp)
 
-    target_link_libraries(test-laboratoire
-        PRIVATE
-            uin::core
-            uincampus_options
-    )
-
-    add_test(NAME test-laboratoire
-        COMMAND test-laboratoire
-    )
-
-    add_executable(test-incidents
-        test_incidents.cpp
-    )
-
-    target_link_libraries(test-incidents
-        PRIVATE
-            uin::core
-            uin::parc
-            uincampus_options
-    )
-
-    add_test(NAME test-incidents
-        COMMAND test-incidents
-    )
-    add_executable(test-depot-csv test_depot_csv.cpp)
-
-    target_link_libraries(test-depot-csv
-        PRIVATE uin::core uin::parc uincampus_options
-    )
-
-    add_test(
-        NAME test-depot-csv
-        COMMAND test-depot-csv
-    )
-
-add_executable(test-reservations-csv test_reservations_csv.cpp)
-
-    target_link_libraries(test-reservations-csv
-        PRIVATE uin::core uin::parc uincampus_options
-    )
-
-    add_test(
-        NAME test-reservations-csv
-        COMMAND test-reservations-csv
-    )
-
-    add_executable(test-incidents-csv
-        test_incidents_csv.cpp
-    )
-
-    target_link_libraries(test-incidents-csv
-        PRIVATE
-            uin::core
-            uin::parc
-            uincampus_options
-    )
-
-    add_test(
-        NAME test-incidents-csv
-        COMMAND test-incidents-csv
-    )
 endif()
