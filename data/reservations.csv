@@ -1,0 +1,2 @@
+type,id,date,heure_debut,heure_fin,active,id_poste,id_etudiant,id_laboratoire,code_ue,id_enseignant
+"Laboratoire","RES-006","05/01/2027","08:00","10:00",1,"","","POSTE-001","INF201","ENS-001"
